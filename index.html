@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С Новым годом, Солнышко ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="garland" aria-hidden="true"></div>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+  <main>
+    <!-- Экран 1: приглашение открыть письмо -->
+    <section id="screenStart" class="screen active">
+      <div class="card start-card">
+        <div class="badge fade-up">✨ Новый год ✨</div>
+        <div class="snowflake-icon fade-up delay-1" aria-hidden="true">❄️</div>
+        <h1 class="fade-up delay-1">Привееет, Солнышко :)</h1>
+        <p class="subtitle fade-up delay-2">Откроешь новогоднее письмо?</p>
+        <div class="buttons fade-up delay-3">
+          <button id="yesBtn" class="btn btn-yes" type="button">Да ❤️</button>
+          <button id="noBtn" class="btn btn-no" type="button">Нет</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Экран 2: письмо -->
+    <section id="screenLetter" class="screen">
+      <article class="card letter-card">
+        <h2 class="letter-title fade-up">С Новым годом, Солнышко моё! 🎄</h2>
+
+        <div class="letter">
+          <p style="--i: 0">
+            Пусть этот год будет добрым: принесёт много светлых и радостных дней,
+            много поводов улыбаться и исполнения твоих самых заветных мечтаний :)
+          </p>
+          <p style="--i: 1">
+            Спасибо большое, что ты есть у меня. В этом году как и в прошлых
+            у нас было снова большое количество приключений на некое место,
+            и я очень рад, что завершаю его всё так же вместе с тобой. ✨
+          </p>
+          <p style="--i: 2">
+            Желаю тебе крепкого здоровья, удачи в учёбе, мнооооого много денег,
+            ну и конечно провести новый год в уюте и хорошем настроении.
+            Пусть всё задуманное обязательно сбудется, а этот год запомнится
+            как самый лучший год :3
+          </p>
+          <p class="love" style="--i: 3">
+            Люблю тебя сильно сильно. С Новым годом! ❤️
+          </p>
+        </div>
+
+        <div class="letter-actions" style="--i: 4">
+          <button id="fireworksBtn" class="btn btn-fireworks" type="button">
+            Запустить салют ✨
+          </button>
+          <button id="notAllBtn" class="btn-subtle" type="button">
+            это ещё не всё
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Экран 3: викторина -->
+    <section id="screenQuiz" class="screen">
+      <div class="card quiz-card">
+        <div class="quiz-top fade-up" id="quizTop">НАЧНЁМ С ПРОСТОГО</div>
+        <h2 class="quiz-question fade-up delay-1" id="quizQuestion">Какого цвета у тебя волосы?</h2>
+        <div class="answers fade-up delay-2" id="quizAnswers"></div>
+        <p class="wrong-msg" id="wrongMsg" role="status" aria-live="polite">❌ Неверно ❌ Попробуй ещё раз:3</p>
+      </div>
+    </section>
+
+    <!-- Экран 4: переход между вопросами -->
+    <section id="screenInter" class="screen">
+      <div class="card inter-card">
+        <div class="inter-emoji fade-up" aria-hidden="true">✨</div>
+        <h2 class="inter-text fade-up delay-1">Умничка! Идём дальше</h2>
+        <button id="nextBtn" class="btn btn-fireworks fade-up delay-2" type="button">Далее</button>
+      </div>
+    </section>
+
+    <!-- Экран 5: заветное желание -->
+    <section id="screenWish" class="screen">
+      <div class="card wish-card">
+        <div class="quiz-top fade-up">ФИНАЛ</div>
+        <h2 class="wish-title fade-up delay-1">Напиши своё заветное желание сюда</h2>
+        <textarea
+          id="wishInput"
+          class="wish-input fade-up delay-2"
+          rows="4"
+          maxlength="500"
+          placeholder="Загадай желание..."
+          aria-label="Твоё заветное желание"
+        ></textarea>
+        <button id="sendWishBtn" class="btn btn-fireworks fade-up delay-3" type="button" disabled>
+          Отправить Деду Морозу
+        </button>
+      </div>
+    </section>
+
+    <!-- Экран 6: финал -->
+    <section id="screenFinal" class="screen">
+      <div class="card final-card">
+        <div class="final-emoji fade-up" aria-hidden="true">🎄</div>
+        <p class="final-main fade-up delay-1">
+          Ты справилась со всеми вопросами и даже написала письмо с желанием! ❤️
+        </p>
+        <p class="final-sub fade-up delay-2">Хотите вернуться к самому началу?</p>
+        <button id="restartBtn" class="btn btn-fireworks fade-up delay-3" type="button">вернуться!</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
